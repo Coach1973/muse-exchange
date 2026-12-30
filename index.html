@@ -17,7 +17,7 @@
   .brand{font-weight:800;font-size:21px;color:#7c2d12;text-decoration:none}
   .brand span{color:#ea580c}
   .topnav{display:flex;gap:22px}
-  .topnav a{color:#57534e;text-decoration:none;font-size:18px;font-weight:700}
+  .topnav a{color:#57534e;text-decoration:none;font-size:20px;font-weight:700}
   .topnav a:hover{color:#ea580c}
   @media(max-width:760px){.topnav{display:none}}
   /* ---------- 主視覺 ---------- */
@@ -29,7 +29,7 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(26px)}}
   .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-  .tag{display:inline-block;background:#ea580c;color:#fff;border-radius:999px;padding:5px 20px;font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(234,88,12,.35)}
+  .tag{display:inline-block;background:#ea580c;color:#fff;border-radius:999px;padding:5px 20px;font-size:20px;font-weight:800;box-shadow:0 8px 20px rgba(234,88,12,.35)}
   h1{font-size:56px;line-height:1.22;margin:20px 0 14px;color:#431407}
   h1 .grad{background:linear-gradient(92deg,#ea580c,#e11d48,#ea580c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
   @keyframes shine{to{background-position:200% 0}}
@@ -46,18 +46,18 @@
   .hero-photo img{border-radius:28px;box-shadow:0 30px 60px rgba(124,45,18,.28);aspect-ratio:4/3;object-fit:cover;width:100%}
   .hero-badge{position:absolute;left:-14px;bottom:26px;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 16px 36px rgba(124,45,18,.25);animation:float 5s ease-in-out infinite}
   .hero-badge b{display:block;font-size:30px;color:#e11d48;line-height:1.15}
-  .hero-badge span{font-size:17px;color:#57534e;font-weight:700}
+  .hero-badge span{font-size:20px;color:#57534e;font-weight:700}
   .demo-banner{display:none;position:relative;margin-top:34px;background:#fef3c7;border:2px dashed #d97706;border-radius:16px;padding:14px 20px;text-align:center;font-weight:800;color:#92400e}
   /* ---------- 跑馬燈 ---------- */
   .marquee{background:linear-gradient(92deg,#7c2d12,#9a3412,#7c2d12);color:#ffedd5;overflow:hidden;padding:13px 0}
   .marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
   .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee-track span{padding:0 26px;font-size:19px;font-weight:700;white-space:nowrap}
+  .marquee-track span{padding:0 26px;font-size:20px;font-weight:700;white-space:nowrap}
   @keyframes marquee{to{transform:translateX(-50%)}}
   /* ---------- 區塊 ---------- */
   section{padding:74px 0}
   .sec-head{text-align:center;max-width:760px;margin:0 auto 42px}
-  .sec-head .kicker{color:#ea580c;font-weight:800;letter-spacing:3px;font-size:17px}
+  .sec-head .kicker{color:#ea580c;font-weight:800;letter-spacing:3px;font-size:20px}
   .sec-head h2{font-size:40px;color:#431407;margin:8px 0 10px;line-height:1.3}
   .sec-head p{color:#57534e;font-size:21px}
   .rise{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
@@ -71,7 +71,7 @@
   .codebox{background:linear-gradient(160deg,#fff7ed,#fff1f2);border:3px dashed #fb923c;border-radius:20px;text-align:center;padding:26px 10px;margin:16px 0;position:relative;overflow:hidden}
   .code{font-size:56px;font-weight:800;letter-spacing:9px;color:#7c2d12;font-family:ui-monospace,Menlo,monospace;line-height:1.25}
   @media(max-width:520px){.code{font-size:42px;letter-spacing:5px}}
-  .meta{color:#57534e;font-size:19px}
+  .meta{color:#57534e;font-size:20px}
   .full{width:100%}
   .btn-next{background:#fff;color:#9a3412;border:2px solid #fdba74;font-size:20px;margin-top:12px}
   .msg{min-height:36px;text-align:center;font-weight:800;margin-top:12px}
@@ -91,7 +91,7 @@
   .bars{display:flex;align-items:flex-end;gap:16px;height:210px;border-bottom:3px solid #fed7aa;padding:12px 8px 0;margin-top:10px}
   .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
   .bar i{display:block;width:72%;background:linear-gradient(180deg,#fb923c,#e11d48);border-radius:12px 12px 0 0;min-height:5px;transition:height 1s cubic-bezier(.16,1,.3,1)}
-  .bar span{font-size:18px;color:#57534e;margin-top:9px;white-space:nowrap}
+  .bar span{font-size:20px;color:#57534e;margin-top:9px;white-space:nowrap}
   .bar b{font-size:20px;color:#9a3412}
   /* ---------- 團結區 ---------- */
   .together{background:linear-gradient(160deg,#431407,#7c2d12 55%,#9a3412);color:#ffedd5;position:relative;overflow:hidden}
@@ -103,14 +103,14 @@
   .together h3{font-size:34px;color:#fff;line-height:1.35;margin-bottom:14px}
   .together p{font-size:21px;color:#ffedd5}
   .heart-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-  .heart-row span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 20px;font-weight:800;font-size:19px;color:#fff}
+  .heart-row span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 20px;font-weight:800;font-size:20px;color:#fff}
   /* ---------- FAQ ---------- */
   .faq{max-width:820px;margin:0 auto}
   .faq details{background:#fff;border-radius:18px;padding:20px 26px;margin-bottom:14px;box-shadow:0 10px 28px rgba(124,45,18,.08)}
   .faq summary{font-weight:800;font-size:21px;color:#7c2d12;cursor:pointer}
   .faq details p{margin-top:10px;color:#44403c}
   /* ---------- 頁尾 ---------- */
-  footer{background:#292524;color:#d6d3d1;text-align:center;padding:46px 22px;font-size:19px;line-height:2}
+  footer{background:#292524;color:#d6d3d1;text-align:center;padding:46px 22px;font-size:20px;line-height:2}
   footer a{color:#fdba74;text-decoration:none;font-weight:700}
   footer a:hover{text-decoration:underline}
   /* ---------- 導覽圓點 ---------- */
@@ -156,7 +156,7 @@
       <div>
         <span class="tag">零基礎學 AI 社群專用</span>
         <h1>你領一組碼，<br>兩個人<span class="grad">一起拿 10 億</span></h1>
-        <p class="hero-sub">這是我們社群自己的 Muse 邀請碼交換站。你領走一組碼並兌換成功，<b>你和給碼的夥伴各拿 10 億 token</b>。系統永遠先給最少人領的那一組，每一組都被公平輪到，沒有人被跳過。</p>
+        <p class="hero-sub">這是我們社群自己的 Muse 邀請碼交換站。你領走一組碼並兌換成功，<b>你和給碼的夥伴各拿 10 億 token</b>。系統永遠先給最少人領的碼，每一組都公平輪到，沒有人被跳過。</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#get">我要拿碼</a>
           <a class="btn btn-ghost" href="#give">我要放碼幫夥伴</a>
@@ -190,7 +190,7 @@
         <p>這一組是目前全站最少人領的。只是打開看不算，按複製才記一次。</p>
         <div class="codebox">
           <div class="code" id="codeText">······</div>
-          <div class="meta" id="codeMeta">正在找最少人領的那一組…</div>
+          <div class="meta" id="codeMeta">正在找最少人領的碼…</div>
         </div>
         <button class="btn btn-primary full" id="claimBtn">複製這組碼</button>
         <button class="btn btn-next full" id="nextBtn">這組不能用，換下一組</button>
@@ -298,7 +298,7 @@
       </details>
       <details>
         <summary>領到的碼不能用，怎麼辦？</summary>
-        <p>回這一頁按「這組不能用，換下一組」，系統會跳過那一組、給你下一組最少人領的碼。同一組被回報太多次會自動下架。</p>
+        <p>回這一頁按「這組不能用，換下一組」，系統會跳過那一組、給你下一組最少人領的碼。同一組被 3 位夥伴回報就會下架。</p>
       </details>
       <details>
         <summary>放碼會不會公開我的名字？</summary>
@@ -425,6 +425,7 @@ function burstAt(el){
 }
 
 $("claimBtn").addEventListener("click", async e => {
+  const btn = e.currentTarget; /* await 之後 currentTarget 會變空，先記下來 */
   if(!current) return;
   try{ await navigator.clipboard.writeText(current.code); }catch(err){}
   if(API_BASE){
@@ -435,9 +436,9 @@ $("claimBtn").addEventListener("click", async e => {
     if(c) c.claims++;
     render(demo.state());
   }
-  burstAt(e.currentTarget);
+  burstAt(btn);
   say("claimMsg", "複製好了！48 小時內到 Muse 貼上兌換，你和夥伴一起拿 10 億。", true);
-  const btn = e.currentTarget, orig = btn.textContent;
+  const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
   btn.textContent = "複製好了 ✓ 去 Muse 貼上";
   setTimeout(()=>{ btn.textContent = orig; }, 3000);
 });
@@ -457,6 +458,7 @@ $("nextBtn").addEventListener("click", async () => {
 });
 
 $("submitBtn").addEventListener("click", async e => {
+  const btn = e.currentTarget;
   const code = $("submitInput").value.trim().toUpperCase();
   if(!CODE_RE.test(code)){ say("submitMsg", "邀請碼是 6 碼英文字母加數字，再檢查一次。", false); return; }
   if(API_BASE){
@@ -464,7 +466,7 @@ $("submitBtn").addEventListener("click", async e => {
       const r = await api("/submit", {code});
       say("submitMsg", r.message || "放好了，已經在排隊。", true);
       $("submitInput").value = "";
-      burstAt(e.currentTarget);
+      burstAt(btn);
       load();
     }catch(err){ say("submitMsg", err.message, false); }
   }else{
@@ -472,7 +474,7 @@ $("submitBtn").addEventListener("click", async e => {
     demo.codes.push({id: Math.max(...demo.codes.map(c=>c.id))+1, code, claims:0, status:"active", bad:0});
     $("submitInput").value = "";
     render(demo.state());
-    burstAt(e.currentTarget);
+    burstAt(btn);
     say("submitMsg", "放好了，謝謝你幫夥伴！（試走版只存在你這台裝置，正式版會進全社群的隊伍）", true);
   }
 });
