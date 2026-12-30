@@ -420,11 +420,13 @@ function confetti(x, y){
   }
 }
 function burstAt(el){
+  if(!el) return;
   const r = el.getBoundingClientRect();
   confetti(r.left + r.width/2, r.top + r.height/2);
 }
 
 $("claimBtn").addEventListener("click", async e => {
+  const claimBtnEl = e.currentTarget;
   if(!current) return;
   try{ await navigator.clipboard.writeText(current.code); }catch(err){}
   if(API_BASE){
@@ -435,9 +437,9 @@ $("claimBtn").addEventListener("click", async e => {
     if(c) c.claims++;
     render(demo.state());
   }
-  burstAt(e.currentTarget);
+  burstAt(claimBtnEl);
   say("claimMsg", "複製好了！48 小時內到 Muse 貼上兌換，你和夥伴一起拿 10 億。", true);
-  const btn = e.currentTarget, orig = btn.textContent;
+  const btn = claimBtnEl, orig = btn.textContent;
   btn.textContent = "複製好了 ✓ 去 Muse 貼上";
   setTimeout(()=>{ btn.textContent = orig; }, 3000);
 });
@@ -457,6 +459,7 @@ $("nextBtn").addEventListener("click", async () => {
 });
 
 $("submitBtn").addEventListener("click", async e => {
+  const submitBtnEl = e.currentTarget;
   const code = $("submitInput").value.trim().toUpperCase();
   if(!CODE_RE.test(code)){ say("submitMsg", "邀請碼是 6 碼英文字母加數字，再檢查一次。", false); return; }
   if(API_BASE){
@@ -464,7 +467,7 @@ $("submitBtn").addEventListener("click", async e => {
       const r = await api("/submit", {code});
       say("submitMsg", r.message || "放好了，已經在排隊。", true);
       $("submitInput").value = "";
-      burstAt(e.currentTarget);
+      burstAt(submitBtnEl);
       load();
     }catch(err){ say("submitMsg", err.message, false); }
   }else{
@@ -472,7 +475,7 @@ $("submitBtn").addEventListener("click", async e => {
     demo.codes.push({id: Math.max(...demo.codes.map(c=>c.id))+1, code, claims:0, status:"active", bad:0});
     $("submitInput").value = "";
     render(demo.state());
-    burstAt(e.currentTarget);
+    burstAt(submitBtnEl);
     say("submitMsg", "放好了，謝謝你幫夥伴！（試走版只存在你這台裝置，正式版會進全社群的隊伍）", true);
   }
 });
