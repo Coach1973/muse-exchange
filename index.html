@@ -62,7 +62,7 @@
   .sec-head p{color:#57534e;font-size:21px}
   .rise{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
   .rise.in{opacity:1;transform:none}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
   @media(max-width:900px){.grid2{grid-template-columns:1fr}h1{font-size:40px}.sec-head h2{font-size:32px}}
   .card{background:#fff;border-radius:26px;padding:32px;box-shadow:0 16px 42px rgba(124,45,18,.10);min-width:0;transition:transform .25s,box-shadow .25s}
   .card:hover{transform:translateY(-5px);box-shadow:0 24px 52px rgba(124,45,18,.16)}
@@ -244,7 +244,7 @@
           <li>按「複製這組碼」才記一次，只是看看不算。</li>
           <li>兌換成功，領碼的人和給碼的人<b>各拿 10 億 token</b>。</li>
           <li>碼用不了，回這頁按「這組不能用，換下一組」，系統會跳過那一組。</li>
-          <li>同一組碼被回報不能用太多次，會自動下架，不讓大家白跑。</li>
+          <li>同一組碼被 3 位夥伴回報不能用，就會自動下架，不讓大家白跑。</li>
         </ul>
         <div style="height:16px"></div>
         <h3>查我的碼被領幾次</h3>
@@ -294,7 +294,7 @@
       </details>
       <details>
         <summary>我放的碼，什麼時候會被領走？</summary>
-        <p>系統永遠先給最少人領的那一組，你的碼放進來是 0 次，會排在最前面被優先領走。可以在上面「查我的碼被領幾次」隨時看進度。</p>
+        <p>系統永遠先給最少人領的碼，你的碼放進來是 0 次，會排在最前面被優先領走。可以在上面「查我的碼被領幾次」隨時看進度。</p>
       </details>
       <details>
         <summary>領到的碼不能用，怎麼辦？</summary>
@@ -427,7 +427,8 @@ function burstAt(el){
 $("claimBtn").addEventListener("click", async e => {
   const btn = e.currentTarget; /* await 之後 currentTarget 會變空，先記下來 */
   if(!current) return;
-  try{ await navigator.clipboard.writeText(current.code); }catch(err){}
+  const got = current.code; let copied = true;
+  try{ await navigator.clipboard.writeText(got); }catch(err){ copied = false; }
   if(API_BASE){
     try{ render(await api("/claim", {code_id: current.id})); }
     catch(err){ say("claimMsg", err.message, false); return; }
@@ -437,9 +438,9 @@ $("claimBtn").addEventListener("click", async e => {
     render(demo.state());
   }
   burstAt(btn);
-  say("claimMsg", "複製好了！48 小時內到 Muse 貼上兌換，你和夥伴一起拿 10 億。", true);
+  say("claimMsg", (copied ? "複製好了！你領到的是 " : "這是你領到的碼，請長按複製：") + got + "。48 小時內到 Muse 貼上兌換，你和夥伴一起拿 10 億。", true);
   const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
-  btn.textContent = "複製好了 ✓ 去 Muse 貼上";
+  btn.textContent = copied ? "複製好了 ✓ 去 Muse 貼上" : "領到了 ✓ 碼在下面";
   setTimeout(()=>{ btn.textContent = orig; }, 3000);
 });
 
