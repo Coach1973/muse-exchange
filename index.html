@@ -437,6 +437,9 @@ $("claimBtn").addEventListener("click", async e => {
   }
   burstAt(e.currentTarget);
   say("claimMsg", "複製好了！48 小時內到 Muse 貼上兌換，你和夥伴一起拿 10 億。", true);
+  const btn = e.currentTarget, orig = btn.textContent;
+  btn.textContent = "複製好了 ✓ 去 Muse 貼上";
+  setTimeout(()=>{ btn.textContent = orig; }, 3000);
 });
 
 $("nextBtn").addEventListener("click", async () => {
